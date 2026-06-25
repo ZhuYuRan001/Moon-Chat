@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "MoonChat",
+    "slug": "moonchat",
+    "scheme": "moonchat",
+    "version": "0.1.0-alpha",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "plugins": [
+      "expo-router",
+      "expo-build-properties",
+      "expo-updates"
+    ],
+    "ios": {
+      "bundleIdentifier": "com.moonchat.app"
+    },
+    "android": {
+      "package": "com.moonchat.app"
+    },
+    "experiments": {
+      "typedRoutes": true
+    },
+    "updates": {
+      "url": "https://u.expo.dev/your-project-id",
+      "enabled": true,
+      "fallbackToCacheTimeout": 0
+    },
+    "extra": {
+      "eas": {
+        "projectId": "35d831f2-c1b8-4547-aad2-fdbc42c7586a"
+      },
+      "router": {
+        "origin": false
+      }
+    },
+    "owner": "zyr"
+  }
+}

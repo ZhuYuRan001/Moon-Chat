@@ -1,0 +1,14 @@
+{
+  "name": "moonchat",
+  "private": true,
+  "version": "0.1.0-alpha",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:mobile": "pnpm --filter @moonchat/mobile dev",
+    "dev:server": "echo 'Use uv in apps/server to run the backend'",
+    "lint": "echo 'Workspace lint tasks are not configured yet'"
+  }
+}
