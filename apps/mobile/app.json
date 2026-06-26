@@ -12,17 +12,17 @@
       "expo-updates"
     ],
     "ios": {
-      "bundleIdentifier": "com.moonchat.app"
+      "bundleIdentifier": "com.euan.moonchat"
     },
     "android": {
-      "package": "com.moonchat.app"
+      "package": "com.euan.moonchat"
     },
     "experiments": {
       "typedRoutes": true
     },
     "updates": {
-      "url": "https://u.expo.dev/your-project-id",
-      "enabled": true,
+      "url": "https://u.expo.dev/35d831f2-c1b8-4547-aad2-fdbc42c7586a",
+      "enabled": false,
       "fallbackToCacheTimeout": 0
     },
     "extra": {

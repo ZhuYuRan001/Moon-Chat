@@ -4,9 +4,10 @@
   "version": "0.1.0-alpha",
   "main": "expo-router/entry",
   "scripts": {
-    "dev": "expo start",
+    "dev": "expo start --dev-client --tunnel --clear",
     "android": "expo run:android",
-    "ios": "expo run:ios",
+    "ios": "expo run:ios --device",
+    "prebuild": "expo prebuild",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "build:dev": "eas build --profile development --platform all",
@@ -17,20 +18,23 @@
   },
   "dependencies": {
     "@tanstack/react-query": "^5.83.0",
-    "expo": "~55.0.0",
-    "expo-build-properties": "^55.0.14",
-    "expo-router": "~55.0.0",
-    "expo-updates": "^55.0.24",
-    "react": "19.2.0",
-    "react-native": "0.83.0",
+    "expo": "~54.0.0",
+    "expo-build-properties": "~1.0.10",
+    "expo-constants": "~18.0.0",
+    "expo-dev-client": "~6.0.21",
+    "expo-linking": "~8.0.0",
+    "expo-router": "~6.0.0",
+    "expo-updates": "~29.0.0",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
     "react-native-safe-area-context": "~5.6.0",
-    "react-native-screens": "~4.23.0",
+    "react-native-screens": "~4.16.0",
     "zustand": "^5.0.6"
   },
   "devDependencies": {
-    "@types/react": "~19.2.0",
-    "babel-preset-expo": "~55.0.0",
+    "@types/react": "~19.1.0",
+    "babel-preset-expo": "~54.0.0",
     "eas-cli": "^20.3.0",
-    "typescript": "~5.8.3"
+    "typescript": "~5.9.2"
   }
 }
