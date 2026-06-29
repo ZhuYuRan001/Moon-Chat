@@ -1,4 +1,4 @@
-import { PlaceholderScreen } from "@/shared/ui/PlaceholderScreen";
+import { PlaceholderScreen } from "@/ui/PlaceholderScreen";
 
 export default function FriendsScreen() {
   return (

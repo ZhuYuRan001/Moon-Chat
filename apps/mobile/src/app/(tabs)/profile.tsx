@@ -1,10 +1,3 @@
-import { PlaceholderScreen } from "@/shared/ui/PlaceholderScreen";
+import ProfileScreen from "@/features/auth/screens/ProfileScreen";
 
-export default function ProfileScreen() {
-  return (
-    <PlaceholderScreen
-      title="Profile"
-      description="Profile feature scaffolding will land in Sprint 01."
-    />
-  );
-}
+export default ProfileScreen;

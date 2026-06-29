@@ -3,7 +3,7 @@ name = "moonchat-server"
 version = "0.1.0-alpha"
 description = "MoonChat FastAPI backend"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.13,<3.14"
 dependencies = [
     "fastapi>=0.116.0,<0.117.0",
     "uvicorn[standard]>=0.35.0,<0.36.0",
@@ -12,6 +12,12 @@ dependencies = [
     "pydantic>=2.11.0,<2.12.0",
     "psycopg[binary]>=3.2.0,<3.3.0",
     "redis>=6.2.0,<6.3.0",
+    "python-jose[cryptography]>=3.5.0",
+    "passlib[bcrypt]>=1.7.4",
+    "pydantic-settings>=2.14.2",
+    "asyncpg>=0.31.0",
+    "greenlet>=3.5.2",
+    "email-validator>=2.3.0",
 ]
 
 [dependency-groups]

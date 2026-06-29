@@ -179,11 +179,11 @@ apps/mobile/
 │   │   ├── providers/
 │   │   └── navigation/
 │   │
-│   ├── shared/
-│   │   ├── ui/
-│   │   ├── theme/
-│   │   ├── constants/
-│   │   └── lib/
+│   │
+│   ├── ui/
+│   ├── theme/
+│   ├── constants/
+│   ├── lib/
 │   │
 │   ├── features/
 │   │   ├── auth/

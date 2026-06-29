@@ -9,7 +9,8 @@
     "plugins": [
       "expo-router",
       "expo-build-properties",
-      "expo-updates"
+      "expo-updates",
+      "expo-secure-store"
     ],
     "ios": {
       "bundleIdentifier": "com.euan.moonchat"
