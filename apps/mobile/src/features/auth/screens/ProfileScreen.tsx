@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
@@ -7,31 +6,14 @@ import {
   Text,
   View,
 } from "react-native";
-import { useAuth } from "../hooks/useAuth";
-import { getMeApi } from "../api/auth";
-import { sessionService } from "../services/session";
-import type { UserProfile } from "../types";
+import { useRouter } from "expo-router";
+import { useAuth } from "@/features/auth/hooks/useAuth";
+import { useProfile } from "@/features/auth/hooks/useProfile";
 
 export default function ProfileScreen() {
+  const router = useRouter();
   const { user, logout } = useAuth();
-  const [profile, setProfile] = useState<UserProfile | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const loadProfile = async () => {
-      try {
-        const token = await sessionService.getAccessToken();
-        if (!token) return;
-        const data = await getMeApi(token);
-        setProfile(data);
-      } catch {
-        // ignore
-      } finally {
-        setLoading(false);
-      }
-    };
-    loadProfile();
-  }, []);
+  const { profile, isLoading } = useProfile();
 
   const handleLogout = () => {
     Alert.alert("Logout", "Are you sure you want to log out?", [
@@ -47,34 +29,36 @@ export default function ProfileScreen() {
   return (
     <ScrollView
       contentContainerStyle={{
-        flex: 1,
         alignItems: "center",
         paddingHorizontal: 24,
         paddingTop: 60,
+        paddingBottom: 40,
         backgroundColor: "#09090B",
       }}
+      style={{ flex: 1, backgroundColor: "#09090B" }}
     >
-      {loading ? (
+      {isLoading ? (
         <ActivityIndicator color="#A1A1AA" />
       ) : (
         <>
+          {/* Avatar */}
           <View
             style={{
-              width: 80,
-              height: 80,
-              borderRadius: 40,
+              width: 96,
+              height: 96,
+              borderRadius: 48,
               backgroundColor: "#27272A",
               alignItems: "center",
               justifyContent: "center",
               marginBottom: 20,
             }}
           >
-            <Text style={{ color: "#A1A1AA", fontSize: 32 }}>
+            <Text style={{ color: "#A1A1AA", fontSize: 36, fontWeight: "600" }}>
               {(profile?.username ?? user?.username ?? "?")[0]?.toUpperCase()}
             </Text>
           </View>
 
-          <Text style={{ color: "#FFFFFF", fontSize: 20, fontWeight: "600" }}>
+          <Text style={{ color: "#FFFFFF", fontSize: 22, fontWeight: "600" }}>
             {profile?.username ?? user?.username}
           </Text>
 
@@ -95,53 +79,74 @@ export default function ProfileScreen() {
             </Text>
           )}
 
-          <View
+          {/* Edit Profile Button */}
+          <Pressable
+            onPress={() => router.push("/edit-profile" as any)}
             style={{
-              marginTop: 32,
-              paddingHorizontal: 24,
-              paddingVertical: 16,
-              backgroundColor: "#18181B",
+              marginTop: 24,
+              backgroundColor: "#0A84FF",
+              paddingHorizontal: 32,
+              paddingVertical: 12,
               borderRadius: 12,
-              width: "100%",
             }}
           >
-            <View style={rowStyle}>
-              <Text style={labelTextStyle}>Username</Text>
-              <Text style={valueTextStyle}>
-                {profile?.username ?? user?.username ?? "-"}
-              </Text>
-            </View>
-            <View style={[rowStyle, { borderTopWidth: 1, borderTopColor: "#27272A", paddingTop: 12 }]}>
-              <Text style={labelTextStyle}>Email</Text>
-              <Text style={valueTextStyle}>{user?.email ?? "-"}</Text>
-            </View>
-          </View>
-
-          <Pressable
-            style={({ pressed }) => [
-              logoutButtonStyle,
-              pressed && { opacity: 0.7 },
-            ]}
-            onPress={handleLogout}
-          >
-            <Text style={{ color: "#EF4444", fontSize: 16, fontWeight: "600" }}>
-              Logout
+            <Text
+              style={{ color: "#FFFFFF", fontSize: 16, fontWeight: "600" }}
+            >
+              Edit Profile
             </Text>
           </Pressable>
+
+          {/* Menu Items */}
+          <View
+            style={{
+              marginTop: 40,
+              width: "100%",
+              backgroundColor: "#1C1C1E",
+              borderRadius: 12,
+              overflow: "hidden",
+            }}
+          >
+            <Pressable
+              onPress={() => router.push(`/user/${user?.id}` as any)}
+              style={{
+                paddingHorizontal: 16,
+                paddingVertical: 16,
+                borderBottomWidth: 0.5,
+                borderBottomColor: "#2C2C2E",
+              }}
+            >
+              <Text style={{ color: "#FFFFFF", fontSize: 16 }}>
+                View My Profile
+              </Text>
+            </Pressable>
+
+            <Pressable
+              onPress={() => router.push("/friend-requests" as any)}
+              style={{
+                paddingHorizontal: 16,
+                paddingVertical: 16,
+                borderBottomWidth: 0.5,
+                borderBottomColor: "#2C2C2E",
+              }}
+            >
+              <Text style={{ color: "#FFFFFF", fontSize: 16 }}>
+                Friend Requests
+              </Text>
+            </Pressable>
+
+            <Pressable
+              onPress={handleLogout}
+              style={{
+                paddingHorizontal: 16,
+                paddingVertical: 16,
+              }}
+            >
+              <Text style={{ color: "#FF453A", fontSize: 16 }}>Logout</Text>
+            </Pressable>
+          </View>
         </>
       )}
     </ScrollView>
   );
 }
-
-const rowStyle = { flexDirection: "row" as const, justifyContent: "space-between" as const, paddingVertical: 10 };
-const labelTextStyle = { color: "#A1A1AA", fontSize: 14 };
-const valueTextStyle = { color: "#F4F4F5", fontSize: 14, fontWeight: "500" as const };
-const logoutButtonStyle = {
-  marginTop: 40,
-  paddingVertical: 14,
-  paddingHorizontal: 48,
-  borderRadius: 8,
-  borderWidth: 1,
-  borderColor: "#3F3F46",
-};

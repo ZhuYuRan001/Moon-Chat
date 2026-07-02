@@ -1,33 +1,18 @@
-import { useState } from "react";
-import {
-  Alert,
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { Alert, KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from "react-native";
 import { useRouter } from "expo-router";
-import { useAuth } from "../hooks/useAuth";
+import { useLoginForm } from "../hooks/useLoginForm";
 
 export default function LoginScreen() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [loading, setLoading] = useState(false);
-  const { login } = useAuth();
+  const { email, setEmail, password, setPassword, isSubmitting, submit } =
+    useLoginForm();
   const router = useRouter();
 
   const handleLogin = async () => {
-    if (!email.trim() || !password) return;
-    setLoading(true);
     try {
-      await login({ email: email.trim(), password });
+      await submit();
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : "Login failed";
       Alert.alert("Error", msg);
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -72,19 +57,22 @@ export default function LoginScreen() {
       />
 
       <Pressable
-        style={({ pressed }) => [
-          buttonStyle,
-          pressed && { opacity: 0.8 },
-        ]}
+        style={({ pressed }) => [buttonStyle, pressed && { opacity: 0.8 }]}
         onPress={handleLogin}
-        disabled={loading}
+        disabled={isSubmitting}
       >
         <Text style={buttonTextStyle}>
-          {loading ? "Loading..." : "Login"}
+          {isSubmitting ? "Loading..." : "Login"}
         </Text>
       </Pressable>
 
-      <View style={{ flexDirection: "row", justifyContent: "center", marginTop: 24 }}>
+      <View
+        style={{
+          flexDirection: "row",
+          justifyContent: "center",
+          marginTop: 24,
+        }}
+      >
         <Text style={{ color: "#71717A", fontSize: 14 }}>
           Don&apos;t have an account?{" "}
         </Text>

@@ -1,23 +1,20 @@
-import { useState } from "react";
-import {
-  Alert,
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { Alert, KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from "react-native";
 import { useRouter } from "expo-router";
-import { useAuth } from "../hooks/useAuth";
+import { useRegisterForm } from "../hooks/useRegisterForm";
 
 export default function RegisterScreen() {
-  const [username, setUsername] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [loading, setLoading] = useState(false);
-  const { register } = useAuth();
+  const {
+    username,
+    setUsername,
+    email,
+    setEmail,
+    password,
+    setPassword,
+    confirmPassword,
+    setConfirmPassword,
+    isSubmitting,
+    submit,
+  } = useRegisterForm();
   const router = useRouter();
 
   const handleRegister = async () => {
@@ -30,14 +27,11 @@ export default function RegisterScreen() {
       Alert.alert("Error", "Password must be at least 8 characters");
       return;
     }
-    setLoading(true);
     try {
-      await register({ email: email.trim(), username: username.trim(), password });
+      await submit();
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : "Registration failed";
       Alert.alert("Error", msg);
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -102,19 +96,22 @@ export default function RegisterScreen() {
       />
 
       <Pressable
-        style={({ pressed }) => [
-          buttonStyle,
-          pressed && { opacity: 0.8 },
-        ]}
+        style={({ pressed }) => [buttonStyle, pressed && { opacity: 0.8 }]}
         onPress={handleRegister}
-        disabled={loading}
+        disabled={isSubmitting}
       >
         <Text style={buttonTextStyle}>
-          {loading ? "Loading..." : "Create Account"}
+          {isSubmitting ? "Loading..." : "Create Account"}
         </Text>
       </Pressable>
 
-      <View style={{ flexDirection: "row", justifyContent: "center", marginTop: 24 }}>
+      <View
+        style={{
+          flexDirection: "row",
+          justifyContent: "center",
+          marginTop: 24,
+        }}
+      >
         <Text style={{ color: "#71717A", fontSize: 14 }}>
           Already have an account?{" "}
         </Text>

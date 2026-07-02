@@ -27,7 +27,7 @@ export function useAuth() {
       }
       // Try to get current user with access token
       try {
-        const user = await getMeApi(accessToken);
+        const user = await getMeApi();
         useAuthStore.getState().setUser({
           ...user,
           email: "",
@@ -84,10 +84,7 @@ export function useAuth() {
 
   const logout = useCallback(async () => {
     try {
-      const accessToken = await sessionService.getAccessToken();
-      if (accessToken) {
-        await logoutApi(accessToken);
-      }
+      await logoutApi();
     } catch {
       // Ignore errors during logout
     } finally {
